@@ -1,0 +1,2 @@
+#!/bin/sh
+exec vlogger -t wlsunnest -p user

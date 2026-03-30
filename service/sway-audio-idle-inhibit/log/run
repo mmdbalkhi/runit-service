@@ -1,0 +1,2 @@
+#!/bin/sh
+exec vlogger -t sway-audio-idle-inhibit -p user

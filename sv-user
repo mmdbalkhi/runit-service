@@ -1,0 +1,21 @@
+#!/bin/sh
+
+SERVICE_DIR="$HOME/w/runnit-user/service"
+ENABLED_DIR="$HOME/.local/service"
+
+case "$1" in
+    enable)
+        ln -sr -- "$SERVICE_DIR/$2" "$ENABLED_DIR/$2"
+        ;;
+    disable)
+        rm -rf -- "$ENABLED_DIR/$2"
+        ;;
+    status|start|stop|restart)
+        sv "$1" "$ENABLED_DIR/$2"
+        ;;
+    *)
+        echo "usage: sv-user {enable|disable|start|stop|restart|status} service"
+        exit 1
+        ;;
+esac
+

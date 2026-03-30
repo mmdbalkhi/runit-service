@@ -1,0 +1,7 @@
+#!/bin/sh
+exec 2>&1
+[ -r ./config ] && . ./config
+exec swayidle -w \
+    timeout "$LOCK_TIMEOUT" 'swaylock -f' \
+    timeout "$SCREEN_TIMEOUT" 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' \
+    before-sleep 'swaylock -f'

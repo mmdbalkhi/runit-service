@@ -1,0 +1,61 @@
+#!/bin/sh
+
+set -e
+
+SERVICE="$1"
+CMD="$2"
+SRVDIR="${SVDIR:-$HOME/.config/runit/service}"
+
+if [ -z "$SERVICE" ]; then
+    echo "usage: $0 <service-name> [command]"
+    exit 1
+fi
+
+if [ -e "$SERVICE" ]; then
+    echo "error: $SERVICE already exists"
+    tree $SERVICE
+    exit 1
+fi
+
+mkdir -p "$SERVICE/log"
+
+# run
+cat > "$SERVICE/run" <<EOF
+#!/bin/sh
+exec 2>&1
+[ -r ./config ] && . ./config
+exec ${CMD:-$SERVICE}
+EOF
+
+# config
+cat > "$SERVICE/config" <<EOF
+# environment overrides
+EOF
+
+# logger
+cat > "$SERVICE/log/run" <<EOF
+#!/bin/sh
+exec vlogger -t $SERVICE -p user
+EOF
+
+chmod +x "$SERVICE/run"
+chmod +x "$SERVICE/log/run"
+
+echo
+echo "created service:"
+if command -v tree >/dev/null; then
+    tree "$SERVICE"
+else
+    find "$SERVICE"
+fi
+
+# optional enable
+if [ -d "$SRVDIR" ]; then
+    printf "\nenable service? [y/N]: "
+    read ans
+    if [ "$ans" = "y" ] || [ "$ans" = "Y" ]; then
+        ln -s "$(realpath "$SERVICE")" "$SRVDIR/"
+        echo "linked to $SRVDIR"
+    fi
+fi
+
