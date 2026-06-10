@@ -1,1 +1,5 @@
-# environment overrides
+#!/bin/sh
+LAT=38.0792
+LONG=46.2887
+NIGHT_TEMP=5500
+DAY_TEMP=6500

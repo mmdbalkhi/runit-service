@@ -1,4 +1,4 @@
 #!/bin/sh
 exec 2>&1
 [ -r ./config ] && . ./config
-exec wlsunset -l 38.0792 -L 46.2887 -t 6000
+exec wlsunset -l $LAT -L $LONG -t $NIGHT_TEMP -T $DAY_TEMP
